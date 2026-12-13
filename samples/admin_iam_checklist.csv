@@ -1,7 +1,7 @@
 Checklist_ID,Category,Security_Item,Required_IAM_Role,Verification_Command,Status
-SEC-01,IAM,Discovery Engine Admin Role assignment,roles/discoveryengine.admin,gcloud projects get-iam-policy [PROJECT_ID],Verified
-SEC-02,IAM,Service Usage Consumer Role assignment,roles/serviceusage.serviceUsageConsumer,gcloud iam service-accounts list,Verified
-SEC-03,Data Protection,VPC Service Controls (VPC-SC) perimeter configuration,roles/accessapproval.approver,gcloud access-approval requests list,Pending
-SEC-04,Model Armor,Sensitive Data Protection (DLP) filter activation,roles/dlp.admin,gcloud dlp inspect-templates list,Verified
-SEC-05,Audit Logging,Cloud Audit Logs Data Access logging enabled,roles/logging.admin,gcloud logging sinks list,Verified
-SEC-06,Cost Governance,BigQuery API cost allocation label verification,roles/billing.viewer,gcloud billing projects describe,Verified
+SEC-01,IAM,Discovery Engine Admin Role assignment,roles/discoveryengine.admin,"gcloud projects get-iam-policy [PROJECT_ID] --flatten=""bindings[].members"" --filter=""bindings.role:roles/discoveryengine.admin""",Verified
+SEC-02,IAM,Service Usage Consumer Role assignment,roles/serviceusage.serviceUsageConsumer,"gcloud projects get-iam-policy [PROJECT_ID] --flatten=""bindings[].members"" --filter=""bindings.role:roles/serviceusage.serviceUsageConsumer""",Verified
+SEC-03,Data Protection,VPC Service Controls (VPC-SC) perimeter configuration,roles/accesscontextmanager.policyReader,"gcloud access-context-manager perimeters list --policy=[POLICY_ID]",Pending
+SEC-04,Model Armor,Model Armor template and SDP floor setting verification,roles/modelarmor.viewer,"gcloud model-armor templates list --location=[LOCATION] --project=[PROJECT_ID]",Verified
+SEC-05,Audit Logging,Cloud Audit Logs Data Access auditConfigs enabled,roles/logging.privateLogViewer,"gcloud projects get-iam-policy [PROJECT_ID] --format=""json(auditConfigs)""",Verified
+SEC-06,Cost Governance,BigQuery billing export and cost allocation label verification,roles/billing.viewer,"gcloud billing projects describe [PROJECT_ID]",Verified

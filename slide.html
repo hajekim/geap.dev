@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opening Keynote · Gemini Enterprise Workshop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='white' font-family='sans-serif'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <style>
+    :root {
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: var(--brand-accent-soft, #f0fdfa);
+      --accent-border: var(--brand-accent-border, #99f6e4);
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #131d31;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #25344d;
+      --accent-soft: rgba(20, 184, 166, 0.16);
+      --accent-border: rgba(45, 212, 191, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      word-break: keep-all;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .deck-bar {
+      position: fixed;
+      top: var(--am-host-pad, 0px);
+      left: 0;
+      right: 0;
+      height: 54px;
+      padding: 0 24px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+    }
+
+    .deck-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .slide {
+      min-height: 100vh;
+      padding: 90px 48px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 1120px;
+      margin: 0 auto;
+      scroll-snap-align: start;
+    }
+
+    .slide-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .slide h1 {
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      line-height: 1.2;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .slide h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.3;
+      margin: 0 0 14px;
+      letter-spacing: -0.015em;
+    }
+
+    .lead {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 820px;
+      margin: 0 0 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .checklist li {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .dot-nav {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 90;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.2);
+    }
+
+    .slide-counter {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 768px) {
+      .slide { padding: 80px 20px 44px; }
+      .dot-nav { display: none; }
+      .deck-bar { padding: 0 14px; }
+      .deck-bar .pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="deck-bar">
+    <div class="deck-brand">
+      <span id="deck-badge" class="pill">ENTERPRISE AI WORKSHOP</span>
+      <span id="deck-title">Gemini Enterprise Workshop</span>
+    </div>
+    <div class="deck-controls">
+      <span id="slide-counter" class="slide-counter">1 / 8</span>
+      <button id="theme-btn" class="btn" type="button">다크</button>
+      <a class="btn btn-primary" href="./index.html#/">실습 포털로 이동</a>
+    </div>
+  </header>
+
+  <nav id="dot-nav" class="dot-nav" aria-label="슬라이드 탐색"></nav>
+
+  <main>
+    <section class="slide" data-slide="1">
+      <div class="slide-kicker">Opening Keynote</div>
+      <h1 id="hero-heading">Gemini Enterprise 실전 핸즈온 워크샵</h1>
+      <p id="hero-lead" class="lead">사내 지식 연결, 반복 보고서 자동화, 보안 거버넌스, 실무 앱 구축까지 직접 손으로 완성하는 실습 과정입니다.</p>
+      <div>
+        <a id="hero-start-cta" class="btn btn-primary" href="./index.html#/">첫 번째 트랙 바로 시작</a>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="2">
+      <div class="slide-kicker">Why Gemini Enterprise</div>
+      <h2>개별 프롬프트에서 전사 업무 자동화로</h2>
+      <p class="lead">사내 문서 연결, 반복 양식 고정, 권한·보안 통제가 갖춰져야 AI가 실제 업무 도구로 정착합니다.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>사내 데이터 기반 답변</h3>
+          <p>Project Knowledge와 Google Drive·GCS·Custom MCP 커넥터로 사내 내규와 최신 자료를 근거로 답합니다.</p>
+        </div>
+        <div class="card">
+          <h3>재사용 가능한 스킬과 워크플로우</h3>
+          <p>자주 쓰는 보고서 포맷을 Skills로 고정하고 Workflow Builder의 승인(HITL) 파이프라인으로 연결합니다.</p>
+        </div>
+        <div class="card">
+          <h3>엔터프라이즈 보안과 감사</h3>
+          <p>데이터 비학습 원칙, DRZ 리전 설계, Model Armor, SDP 필터, BigQuery 감사 로그로 안전하게 운영합니다.</p>
+        </div>
+        <div id="agy-overview-card" class="card">
+          <h3>번들 개발 도구: Antigravity</h3>
+          <p>GE 라이선스에 포함된 로컬 에이전트 IDE로 웹 포털 범위를 넘는 사내 대시보드와 Python 분석 도구를 직접 구축합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="3">
+      <div class="slide-kicker">Curriculum Map</div>
+      <h2>오늘 진행하는 실습 트랙</h2>
+      <p class="lead">설정에 활성화된 트랙만 자동으로 표시됩니다. 참석자 직군에 맞춰 필요한 트랙을 선택해 따라오실 수 있습니다.</p>
+      <div id="tracks-grid" class="grid"></div>
+    </section>
+
+    <section class="slide" data-slide="4">
+      <div class="slide-kicker">Agenda Presets</div>
+      <h2>권장 워크샵 시간표</h2>
+      <p class="lead">확보된 워크샵 시간에 따라 휴식 시간이 포함된 표준 조합을 적용합니다.</p>
+      <div id="agendas-grid" class="grid"></div>
+    </section>
+
+    <section class="slide" data-slide="5">
+      <div class="slide-kicker">Security & Governance</div>
+      <h2>실무 투입을 위한 보안 3계층</h2>
+      <p id="security-lead" class="lead">전사 도입 시 아래 세 계층의 접근 통제, 입출력 가드레일, 감사 추적 체계를 함께 검증합니다.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>1. 인증과 접근 통제</h3>
+          <p>Cloud Identity·WIF 연동, 커넥터 ACL 상속, VPC Service Controls와 DRZ 리전 경계로 권한을 유지합니다.</p>
+        </div>
+        <div class="card">
+          <h3>2. 입출력 가드레일</h3>
+          <p>Model Armor와 Sensitive Data Protection(SDP)으로 유해 입력과 개인정보 유출을 차단합니다.</p>
+        </div>
+        <div class="card">
+          <h3>3. 감사와 ROI 측정</h3>
+          <p>Cloud Audit Logs를 BigQuery로 적재해 사용량과 보안 이벤트를 추적하고 도입 효과를 산출합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="6">
+      <div class="slide-kicker">How We Work</div>
+      <h2>실습 진행 방식</h2>
+      <p class="lead">모든 가이드는 화면을 보며 바로 따라 할 수 있도록 세 단계 리듬으로 구성했습니다.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>1. 프롬프트 원클릭 복사</h3>
+          <p>슬래시 명령어(<code>/</code>)나 <code>@파일</code>, 워크플로우 변수가 붙은 카드는 본문만 복사되도록 분리되어 있습니다.</p>
+        </div>
+        <div class="card">
+          <h3>2. 기대 화면 비교</h3>
+          <p>단계마다 확인 포인트를 캡처와 함께 제시합니다. AI 응답 레이아웃이 예시와 약간 달라도 핵심 정보가 맞으면 정상입니다.</p>
+        </div>
+        <div class="card">
+          <h3>3. 섹션별 완료 체크</h3>
+          <p>각 단계 하단 체크박스를 누르면 현재 트랙 진도율이 자동 기록됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="7">
+      <div class="slide-kicker">Pre-Flight Check</div>
+      <h2>시작 전 2분 환경 점검</h2>
+      <ul class="checklist">
+        <li><strong>1. Gemini Enterprise 로그인</strong><br>안내받은 워크샵 계정으로 Chrome에서 정상 접속되는지 확인합니다.</li>
+        <li><strong>2. 브라우저 팝업 허용</strong><br>Gmail·Drive 커넥터 OAuth 인증 팝업이 차단되지 않도록 허용합니다.</li>
+        <li><strong>3. 공유 계정 모델 쿼터</strong><br>모델 비교 실습 후에는 기본 고속 모델(<code>Auto</code> 또는 <code>Flash</code>)로 되돌립니다.</li>
+        <li><strong>4. 외부 CDN 및 샘플 다운로드</strong><br>포털 렌더링(<code>cdn.jsdelivr.net</code>)과 각 트랙 샘플 파일 다운로드를 미리 확인합니다.</li>
+        <li id="preflight-track4"><strong>5. 로컬 개발 환경 (Track 4 선택)</strong><br>Antigravity 앱 로그인과 로컬 <code>python3</code> 실행 가능 여부를 확인합니다.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-slide="8">
+      <div class="slide-kicker">Ready to Start</div>
+      <h2>지금 바로 첫 번째 실습을 시작합니다</h2>
+      <p class="lead">화살표 키(<code>ArrowUp</code>, <code>ArrowDown</code>)로 슬라이드를 다시 훑어볼 수 있으며, 아래 버튼을 누르면 첫 번째 활성 트랙으로 바로 이동합니다.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a id="final-start-cta" class="btn btn-primary" href="./index.html#/">첫 번째 트랙 시작하기</a>
+        <a class="btn" href="./index.html#/">워크샵 홈 열기</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="./workshop.config.js"></script>
+  <script>
+    (function () {
+      const cfg = globalThis.WORKSHOP_CONFIG;
+      if (!cfg) return;
+
+      const root = document.documentElement;
+      if (cfg.brand.accent) root.style.setProperty('--accent', cfg.brand.accent);
+      if (cfg.brand.accentDark) root.style.setProperty('--accent-dark', cfg.brand.accentDark);
+      if (cfg.brand.accentSoft) root.style.setProperty('--brand-accent-soft', cfg.brand.accentSoft);
+      if (cfg.brand.accentBorder) root.style.setProperty('--brand-accent-border', cfg.brand.accentBorder);
+
+      document.getElementById('deck-badge').textContent = cfg.brand.badgeText || 'ENTERPRISE AI WORKSHOP';
+      document.getElementById('deck-title').textContent = `${cfg.brand.orgName} · ${cfg.brand.portalTitle}`;
+      document.getElementById('hero-heading').textContent = `${cfg.brand.orgName} ${cfg.brand.portalTitle}`;
+      document.title = `Opening Keynote · ${cfg.brand.orgName}`;
+
+      const enabledTracks = cfg.tracks.filter((t) => t.enabled);
+      const activeIds = new Set(enabledTracks.map((t) => t.id));
+      const trackMap = new Map(enabledTracks.map((t) => [t.id, t]));
+
+      const hasT3 = activeIds.has('track3_admin');
+      const hasT4 = activeIds.has('track4_builder');
+      const heroLead = document.getElementById('hero-lead');
+      if (heroLead) {
+        const parts = ['사내 지식 연결', '반복 보고서 자동화'];
+        if (hasT3) parts.push('보안 거버넌스');
+        if (hasT4) parts.push('Antigravity 실무 앱 구축');
+        heroLead.textContent = `${parts.join(', ')}까지 직접 손으로 완성하는 실습 과정입니다.`;
+      }
+      const securityLead = document.getElementById('security-lead');
+      if (securityLead) {
+        securityLead.textContent = hasT3
+          ? 'Track 3 관리자 가이드에서는 아래 세 계층을 필수 설정 20선과 보안 검증 시나리오로 확인합니다.'
+          : '전사 도입 시 아래 세 계층의 접근 통제, 입출력 가드레일, 감사 추적 체계를 함께 검증합니다.';
+      }
+      const agyCard = document.getElementById('agy-overview-card');
+      if (agyCard) agyCard.hidden = !hasT4;
+      const preflightT4 = document.getElementById('preflight-track4');
+      if (preflightT4) preflightT4.hidden = !hasT4;
+
+      const firstTrackHref = enabledTracks.length > 0 ? `./index.html#/${enabledTracks[0].id}` : './index.html#/';
+      const firstTrackLabel = enabledTracks.length > 0 ? `${enabledTracks[0].label} 시작하기` : '워크샵 홈 열기';
+      const heroCta = document.getElementById('hero-start-cta');
+      const finalCta = document.getElementById('final-start-cta');
+      heroCta.href = firstTrackHref;
+      heroCta.textContent = firstTrackLabel;
+      finalCta.href = firstTrackHref;
+      finalCta.textContent = firstTrackLabel;
+
+      function createCard(pillText, metaText, titleText, bodyText) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const top = document.createElement('div');
+        top.className = 'card-top';
+        const pill = document.createElement('span');
+        pill.className = 'pill';
+        pill.textContent = pillText;
+        const meta = document.createElement('span');
+        meta.className = 'card-meta';
+        meta.textContent = metaText;
+        top.append(pill, meta);
+        const h3 = document.createElement('h3');
+        h3.textContent = titleText;
+        const p = document.createElement('p');
+        p.textContent = bodyText;
+        card.append(top, h3, p);
+        return card;
+      }
+
+      function createEmptyCard(message) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const p = document.createElement('p');
+        p.textContent = message;
+        card.append(p);
+        return card;
+      }
+
+      const tracksGrid = document.getElementById('tracks-grid');
+      tracksGrid.replaceChildren();
+      if (enabledTracks.length === 0) {
+        tracksGrid.append(createEmptyCard('활성화된 트랙이 없습니다.'));
+      } else {
+        enabledTracks.forEach((t) => {
+          tracksGrid.append(createCard(`${t.short} · ${t.duration}`, t.audience, t.label, t.summary));
+        });
+      }
+
+      const validAgendas = (cfg.agendas || []).filter(
+        (ag) =>
+          Array.isArray(ag.trackIds) &&
+          ag.trackIds.length > 0 &&
+          ag.trackIds.every((id) => activeIds.has(id))
+      );
+      const agendasGrid = document.getElementById('agendas-grid');
+      agendasGrid.replaceChildren();
+      if (validAgendas.length === 0) {
+        agendasGrid.append(createEmptyCard('현재 활성 트랙 조합에 맞는 표준 시간표 프리셋이 없습니다.'));
+      } else {
+        validAgendas.forEach((ag) => {
+          const combo = ag.trackIds.map((id) => trackMap.get(id).short).join(' + ');
+          agendasGrid.append(createCard(combo, ag.duration, ag.name, ag.description));
+        });
+      }
+
+      const basePath = location.pathname.replace(/\/slide\.html$/, '/');
+      const themeKey = `${cfg.workshopId}:${basePath}:theme`;
+      const themeBtn = document.getElementById('theme-btn');
+      const applyTheme = (mode) => {
+        const dark = mode === 'dark';
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        themeBtn.textContent = dark ? '라이트' : '다크';
+        try {
+          localStorage.setItem(themeKey, dark ? 'dark' : 'light');
+        } catch (err) {
+          console.debug('Slide theme storage unavailable:', err);
+        }
+      };
+      let initialTheme = 'light';
+      try {
+        initialTheme = localStorage.getItem(themeKey) || 'light';
+      } catch (_) {
+        initialTheme = 'light';
+      }
+      applyTheme(initialTheme);
+      themeBtn.addEventListener('click', () => {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dotNav = document.getElementById('dot-nav');
+      const counter = document.getElementById('slide-counter');
+      let current = 0;
+
+      slides.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot' + (i === 0 ? ' active' : '');
+        b.setAttribute('aria-label', `${i + 1}번 슬라이드`);
+        b.addEventListener('click', () => s.scrollIntoView({ behavior: 'smooth' }));
+        dotNav.appendChild(b);
+      });
+      const dots = Array.from(dotNav.querySelectorAll('.dot'));
+
+      const setActive = (idx) => {
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = slides.indexOf(entry.target);
+            if (idx >= 0) setActive(idx);
+          }
+        });
+      }, { threshold: 0.55 });
+      slides.forEach((s) => observer.observe(s));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          if (current + 1 < slides.length) slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          if (current - 1 >= 0) slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
