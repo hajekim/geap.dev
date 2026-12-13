@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234285F4'/%3E%3Cstop offset='45%25' stop-color='%237B61FF'/%3E%3Cstop offset='78%25' stop-color='%23EA4335'/%3E%3Cstop offset='100%25' stop-color='%23FBBC04'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23F0F4F9'/%3E%3Cpath d='M16 4.5C16.7 11.4 20.6 15.3 27.5 16C20.6 16.7 16.7 20.6 16 27.5C15.3 20.6 11.4 16.7 4.5 16C11.4 15.3 15.3 11.4 16 4.5Z' fill='url(%23g)'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
   <style>
     :root {
       --accent: var(--brand-accent, #1a73e8);
@@ -15,19 +15,22 @@
       --accent-soft: var(--brand-accent-soft, #e8f0fe);
       --accent-border: var(--brand-accent-border, #a8c7fa);
       --gemini-bar: linear-gradient(90deg, #4285f4 0%, #6b72ff 48%, #9b72cb 78%, #d96570 100%);
-      --aura-primary: rgba(168, 199, 250, 0.42);
-      --aura-secondary: rgba(211, 227, 253, 0.20);
+      --gemini-soft: linear-gradient(135deg, rgba(66, 133, 244, 0.12) 0%, rgba(142, 99, 243, 0.10) 60%, rgba(217, 101, 112, 0.08) 100%);
+      --aura-primary: rgba(168, 199, 250, 0.44);
+      --aura-secondary: rgba(211, 227, 253, 0.22);
       --bg: #ffffff;
-      --bg-bar: rgba(255, 255, 255, 0.86);
+      --bg-bar: rgba(255, 255, 255, 0.88);
       --surface: #f0f4f9;
       --elevated: #ffffff;
+      --pill-active: #d3e3fd;
       --text: #1f1f1f;
       --muted: #444746;
       --border: #e0e6ee;
       --btn-primary-bg: var(--accent);
       --btn-primary-hover: var(--accent-dark);
       --btn-primary-fg: #ffffff;
-      --shadow-card: 0 2px 12px rgba(66, 133, 244, 0.08);
+      --shadow-card: 0 2px 14px rgba(66, 133, 244, 0.08);
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     [data-theme="dark"] {
@@ -35,22 +38,26 @@
       --accent-dark: #a8c7fa;
       --accent-soft: rgba(138, 180, 248, 0.16);
       --accent-border: rgba(168, 199, 250, 0.30);
+      --gemini-soft: linear-gradient(135deg, rgba(138, 180, 248, 0.14) 0%, rgba(155, 114, 203, 0.12) 60%, rgba(217, 101, 112, 0.10) 100%);
       --aura-primary: rgba(66, 133, 244, 0.20);
       --aura-secondary: rgba(142, 99, 243, 0.10);
       --bg: #131314;
-      --bg-bar: rgba(19, 19, 20, 0.86);
+      --bg-bar: rgba(19, 19, 20, 0.88);
       --surface: #1e1f20;
       --elevated: #1e1f20;
+      --pill-active: rgba(168, 199, 250, 0.20);
       --text: #e3e3e3;
       --muted: #c4c7c5;
       --border: #333537;
       --btn-primary-bg: #8ab4f8;
       --btn-primary-hover: #a8c7fa;
       --btn-primary-fg: #062e6f;
-      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.38);
     }
 
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -65,9 +72,9 @@
     }
 
     code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.9em;
-      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
       border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent-dark);
@@ -80,7 +87,7 @@
       left: 0;
       right: 0;
       height: 58px;
-      padding: 0 24px;
+      padding: 0 20px;
       background: var(--bg-bar);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -88,14 +95,59 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       z-index: 100;
     }
 
     .deck-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 14.5px;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    #deck-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .deck-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .deck-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .deck-tab:hover {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    .deck-tab.active {
+      background: var(--pill-active);
+      color: var(--accent-dark);
       font-weight: 700;
     }
 
@@ -114,39 +166,60 @@
     .deck-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-step-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 7px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       border-color: var(--accent-border);
       background: var(--accent-soft);
       color: var(--accent-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      font-size: 16px;
+      line-height: 1;
     }
 
     .btn-primary {
       background: var(--btn-primary-bg);
       border-color: var(--btn-primary-bg);
       color: var(--btn-primary-fg);
-      box-shadow: 0 2px 10px rgba(26, 115, 232, 0.24);
+      box-shadow: 0 2px 10px rgba(26, 115, 232, 0.22);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--btn-primary-hover);
       border-color: var(--btn-primary-hover);
       color: var(--btn-primary-fg);
@@ -154,12 +227,12 @@
     }
 
     .slide {
-      min-height: 100vh;
-      padding: 96px 48px 56px;
+      min-height: calc(100vh - var(--am-host-pad, 0px));
+      padding: calc(var(--am-host-pad, 0px) + 84px) 52px 48px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      max-width: 1120px;
+      max-width: 1220px;
       margin: 0 auto;
       scroll-snap-align: start;
     }
@@ -171,32 +244,39 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       margin-bottom: 10px;
       width: fit-content;
     }
 
     .slide h1 {
-      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
       line-height: 1.2;
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       letter-spacing: -0.025em;
     }
 
     .slide h2 {
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      line-height: 1.3;
-      margin: 0 0 14px;
+      font-size: clamp(1.45rem, 2.7vw, 2.15rem);
+      line-height: 1.28;
+      margin: 0 0 12px;
       letter-spacing: -0.02em;
     }
 
     .lead {
-      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      font-size: clamp(1rem, 1.4vw, 1.16rem);
       color: var(--muted);
-      line-height: 1.7;
-      max-width: 820px;
-      margin: 0 0 28px;
+      line-height: 1.68;
+      max-width: 840px;
+      margin: 0 0 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .grid {
@@ -206,14 +286,14 @@
     }
 
     .card {
-      padding: 22px;
+      padding: 20px 22px;
       border: 1px solid var(--border);
       border-radius: 18px;
       background: var(--elevated);
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .card-top {
@@ -236,9 +316,41 @@
 
     .card p {
       margin: 0;
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 13.8px;
+      line-height: 1.58;
       color: var(--muted);
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card-link.primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-dark);
+    }
+
+    .card-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
     }
 
     .checklist {
@@ -260,20 +372,367 @@
       line-height: 1.55;
     }
 
+    /* Track dynamic slide components */
+    .slide-agenda-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 26px;
+      max-width: 960px;
+    }
+
+    .agenda-jump-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .agenda-jump-pill:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .section-slide-header {
+      margin-bottom: 18px;
+    }
+
+    .section-lead {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.62;
+      margin: 0;
+      max-width: 880px;
+    }
+
+    .slide-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .slide-single {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 960px;
+    }
+
+    .slide-col-main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .slide-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .slide-step-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      box-shadow: var(--shadow-card);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .slide-bullet-list {
+      margin: 0;
+      padding: 16px 20px 16px 34px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--text);
+    }
+
+    .slide-prompt-card, .slide-code-card {
+      border-radius: 18px;
+      border: 1px solid var(--accent-border);
+      background: var(--elevated);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .slide-prompt-card::before {
+      content: "";
+      display: block;
+      height: 3px;
+      background: var(--gemini-bar);
+    }
+
+    .slide-prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: var(--gemini-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .slide-prompt-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .slide-copy-btn {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--elevated);
+      color: var(--accent-dark);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .slide-copy-btn.copied {
+      background: #188038;
+      border-color: #188038;
+      color: #ffffff;
+    }
+
+    .slide-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px 0;
+    }
+
+    .slide-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent-dark);
+    }
+
+    .slide-prompt-body, .slide-code-body {
+      margin: 0;
+      padding: 12px 15px;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--text);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .slide-prompt-body {
+      font-family: "Plus Jakarta Sans", "Noto Sans KR", sans-serif;
+    }
+
+    .slide-code-body {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .slide-callout {
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      background: var(--surface);
+      font-size: 13.2px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .slide-callout strong {
+      color: var(--accent-dark);
+    }
+
+    .slide-callout.kind-warning, .slide-callout.kind-caution {
+      border-left-color: #ea4335;
+    }
+
+    .slide-callout.kind-tip {
+      border-left-color: #34a853;
+    }
+
+    .slide-table-wrap {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      box-shadow: var(--shadow-card);
+      overflow-x: auto;
+    }
+
+    .slide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+    }
+
+    .slide-table th, .slide-table td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .slide-table th {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .slide-table-more {
+      padding: 7px 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    .slide-visual-stage {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .slide-image-frame {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: var(--surface);
+      min-height: 260px;
+    }
+
+    .slide-image-frame img {
+      max-width: 100%;
+      max-height: 410px;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .slide-mermaid-box {
+      padding: 0;
+    }
+
+    .slide-mermaid-box .mermaid {
+      padding: 14px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .visual-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--elevated);
+    }
+
+    .gallery-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .gallery-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .gallery-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .gallery-counter {
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    .section-slide-footer {
+      margin-top: 18px;
+    }
+
+    .section-deep-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .section-deep-link:hover {
+      text-decoration: underline;
+    }
+
     .dot-nav {
       position: fixed;
-      right: 18px;
+      right: 16px;
       top: 50%;
       transform: translateY(-50%);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       z-index: 90;
     }
 
     .dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -284,7 +743,7 @@
     .dot.active {
       background: var(--accent);
       border-color: var(--accent);
-      transform: scale(1.2);
+      transform: scale(1.25);
     }
 
     .slide-counter {
@@ -293,11 +752,17 @@
       font-variant-numeric: tabular-nums;
     }
 
+    @media (max-width: 960px) {
+      .slide-split { grid-template-columns: 1fr; }
+      #deck-title { display: none; }
+    }
+
     @media (max-width: 768px) {
-      .slide { padding: 80px 20px 44px; }
+      .slide { padding: calc(var(--am-host-pad, 0px) + 78px) 18px 40px; }
       .dot-nav { display: none; }
-      .deck-bar { padding: 0 14px; }
+      .deck-bar { padding: 0 12px; }
       .deck-bar .pill { display: none; }
+      .nav-step-group { display: none; }
     }
   </style>
 </head>
@@ -318,21 +783,28 @@
       <span id="deck-title">Gemini Enterprise Workshop</span>
       <span id="deck-badge" class="pill" hidden></span>
     </div>
+
+    <nav id="deck-switcher" class="deck-switcher" aria-label="트랙 슬라이드 전환"></nav>
+
     <div class="deck-controls">
-      <span id="slide-counter" class="slide-counter">1 / 8</span>
+      <div class="nav-step-group">
+        <button id="slide-prev-btn" class="btn btn-icon" type="button" aria-label="이전 슬라이드">‹</button>
+        <span id="slide-counter" class="slide-counter">1 / 8</span>
+        <button id="slide-next-btn" class="btn btn-icon" type="button" aria-label="다음 슬라이드">›</button>
+      </div>
       <button id="theme-btn" class="btn" type="button">다크</button>
-      <a class="btn btn-primary" href="./index.html#/">실습 포털로 이동</a>
+      <a id="deck-portal-cta" class="btn btn-primary" href="./index.html#/">실습 포털로 이동</a>
     </div>
   </header>
 
   <nav id="dot-nav" class="dot-nav" aria-label="슬라이드 탐색"></nav>
 
-  <main>
+  <main id="deck-main">
     <section class="slide" data-slide="1">
       <div class="slide-kicker">Opening Keynote</div>
       <h1 id="hero-heading">Gemini Enterprise 실전 핸즈온 워크샵</h1>
       <p id="hero-lead" class="lead">사내 지식 연결, 반복 보고서 자동화, 보안 거버넌스, 실무 앱 구축까지 직접 손으로 완성하는 실습 과정입니다.</p>
-      <div>
+      <div class="cta-row">
         <a id="hero-start-cta" class="btn btn-primary" href="./index.html#/">첫 번째 트랙 바로 시작</a>
       </div>
     </section>
@@ -364,7 +836,7 @@
     <section class="slide" data-slide="3">
       <div class="slide-kicker">Curriculum Map</div>
       <h2>오늘 진행하는 실습 트랙</h2>
-      <p class="lead">설정에 활성화된 트랙만 자동으로 표시됩니다. 참석자 직군에 맞춰 필요한 트랙을 선택해 따라오실 수 있습니다.</p>
+      <p class="lead">설정에 활성화된 트랙만 자동으로 표시됩니다. 각 카드에서 트랙 발표 슬라이드와 실습 가이드로 바로 이동할 수 있습니다.</p>
       <div id="tracks-grid" class="grid"></div>
     </section>
 
@@ -430,8 +902,8 @@
     <section class="slide" data-slide="8">
       <div class="slide-kicker">Ready to Start</div>
       <h2>지금 바로 첫 번째 실습을 시작합니다</h2>
-      <p class="lead">화살표 키(<code>ArrowUp</code>, <code>ArrowDown</code>)로 슬라이드를 다시 훑어볼 수 있으며, 아래 버튼을 누르면 첫 번째 활성 트랙으로 바로 이동합니다.</p>
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <p class="lead">화살표 키(<code>ArrowUp</code>, <code>ArrowDown</code>, <code>ArrowLeft</code>, <code>ArrowRight</code>)로 슬라이드를 이동하고, 상단 탭에서 각 트랙 발표 슬라이드를 바로 열 수 있습니다.</p>
+      <div class="cta-row">
         <a id="final-start-cta" class="btn btn-primary" href="./index.html#/">첫 번째 트랙 시작하기</a>
         <a class="btn" href="./index.html#/">워크샵 홈 열기</a>
       </div>
@@ -439,181 +911,7 @@
   </main>
 
   <script src="./workshop.config.js"></script>
-  <script>
-    (function () {
-      const cfg = globalThis.WORKSHOP_CONFIG;
-      if (!cfg) return;
-
-      const root = document.documentElement;
-      if (cfg.brand.accent) root.style.setProperty('--brand-accent', cfg.brand.accent);
-      if (cfg.brand.accentDark) root.style.setProperty('--brand-accent-dark', cfg.brand.accentDark);
-      if (cfg.brand.accentSoft) root.style.setProperty('--brand-accent-soft', cfg.brand.accentSoft);
-      if (cfg.brand.accentBorder) root.style.setProperty('--brand-accent-border', cfg.brand.accentBorder);
-
-      const deckBadgeEl = document.getElementById('deck-badge');
-      if (deckBadgeEl) {
-        const badge = (cfg.brand.badgeText || '').trim();
-        deckBadgeEl.textContent = badge;
-        deckBadgeEl.hidden = !badge;
-      }
-      document.getElementById('deck-title').textContent = `${cfg.brand.orgName} · ${cfg.brand.portalTitle}`;
-      document.getElementById('hero-heading').textContent = `${cfg.brand.orgName} ${cfg.brand.portalTitle}`;
-      document.title = `Opening Keynote · ${cfg.brand.orgName}`;
-
-      const enabledTracks = cfg.tracks.filter((t) => t.enabled);
-      const activeIds = new Set(enabledTracks.map((t) => t.id));
-      const trackMap = new Map(enabledTracks.map((t) => [t.id, t]));
-
-      const hasT3 = activeIds.has('track3_admin');
-      const hasT4 = activeIds.has('track4_builder');
-      const heroLead = document.getElementById('hero-lead');
-      if (heroLead) {
-        const parts = ['사내 지식 연결', '반복 보고서 자동화'];
-        if (hasT3) parts.push('보안 거버넌스');
-        if (hasT4) parts.push('Antigravity 실무 앱 구축');
-        heroLead.textContent = `${parts.join(', ')}까지 직접 손으로 완성하는 실습 과정입니다.`;
-      }
-      const securityLead = document.getElementById('security-lead');
-      if (securityLead) {
-        securityLead.textContent = hasT3
-          ? 'Track 3 관리자 가이드에서는 아래 세 계층을 필수 설정 20선과 보안 검증 시나리오로 확인합니다.'
-          : '전사 도입 시 아래 세 계층의 접근 통제, 입출력 가드레일, 감사 추적 체계를 함께 검증합니다.';
-      }
-      const agyCard = document.getElementById('agy-overview-card');
-      if (agyCard) agyCard.hidden = !hasT4;
-      const preflightT4 = document.getElementById('preflight-track4');
-      if (preflightT4) preflightT4.hidden = !hasT4;
-
-      const firstTrackHref = enabledTracks.length > 0 ? `./index.html#/${enabledTracks[0].id}` : './index.html#/';
-      const firstTrackLabel = enabledTracks.length > 0 ? `${enabledTracks[0].label} 시작하기` : '워크샵 홈 열기';
-      const heroCta = document.getElementById('hero-start-cta');
-      const finalCta = document.getElementById('final-start-cta');
-      heroCta.href = firstTrackHref;
-      heroCta.textContent = firstTrackLabel;
-      finalCta.href = firstTrackHref;
-      finalCta.textContent = firstTrackLabel;
-
-      function createCard(pillText, metaText, titleText, bodyText) {
-        const card = document.createElement('div');
-        card.className = 'card';
-        const top = document.createElement('div');
-        top.className = 'card-top';
-        const pill = document.createElement('span');
-        pill.className = 'pill';
-        pill.textContent = pillText;
-        const meta = document.createElement('span');
-        meta.className = 'card-meta';
-        meta.textContent = metaText;
-        top.append(pill, meta);
-        const h3 = document.createElement('h3');
-        h3.textContent = titleText;
-        const p = document.createElement('p');
-        p.textContent = bodyText;
-        card.append(top, h3, p);
-        return card;
-      }
-
-      function createEmptyCard(message) {
-        const card = document.createElement('div');
-        card.className = 'card';
-        const p = document.createElement('p');
-        p.textContent = message;
-        card.append(p);
-        return card;
-      }
-
-      const tracksGrid = document.getElementById('tracks-grid');
-      tracksGrid.replaceChildren();
-      if (enabledTracks.length === 0) {
-        tracksGrid.append(createEmptyCard('활성화된 트랙이 없습니다.'));
-      } else {
-        enabledTracks.forEach((t) => {
-          tracksGrid.append(createCard(`${t.short} · ${t.duration}`, t.audience, t.label, t.summary));
-        });
-      }
-
-      const validAgendas = (cfg.agendas || []).filter(
-        (ag) =>
-          Array.isArray(ag.trackIds) &&
-          ag.trackIds.length > 0 &&
-          ag.trackIds.every((id) => activeIds.has(id))
-      );
-      const agendasGrid = document.getElementById('agendas-grid');
-      agendasGrid.replaceChildren();
-      if (validAgendas.length === 0) {
-        agendasGrid.append(createEmptyCard('현재 활성 트랙 조합에 맞는 표준 시간표 프리셋이 없습니다.'));
-      } else {
-        validAgendas.forEach((ag) => {
-          const combo = ag.trackIds.map((id) => trackMap.get(id).short).join(' + ');
-          agendasGrid.append(createCard(combo, ag.duration, ag.name, ag.description));
-        });
-      }
-
-      const basePath = location.pathname.replace(/\/slide\.html$/, '/');
-      const themeKey = `${cfg.workshopId}:${basePath}:theme`;
-      const themeBtn = document.getElementById('theme-btn');
-      const applyTheme = (mode) => {
-        const dark = mode === 'dark';
-        root.setAttribute('data-theme', dark ? 'dark' : 'light');
-        themeBtn.textContent = dark ? '라이트' : '다크';
-        try {
-          localStorage.setItem(themeKey, dark ? 'dark' : 'light');
-        } catch (err) {
-          console.debug('Slide theme storage unavailable:', err);
-        }
-      };
-      let initialTheme = 'light';
-      try {
-        initialTheme = localStorage.getItem(themeKey) || 'light';
-      } catch (_) {
-        initialTheme = 'light';
-      }
-      applyTheme(initialTheme);
-      themeBtn.addEventListener('click', () => {
-        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-      });
-
-      const slides = Array.from(document.querySelectorAll('.slide'));
-      const dotNav = document.getElementById('dot-nav');
-      const counter = document.getElementById('slide-counter');
-      let current = 0;
-
-      slides.forEach((s, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'dot' + (i === 0 ? ' active' : '');
-        b.setAttribute('aria-label', `${i + 1}번 슬라이드`);
-        b.addEventListener('click', () => s.scrollIntoView({ behavior: 'smooth' }));
-        dotNav.appendChild(b);
-      });
-      const dots = Array.from(dotNav.querySelectorAll('.dot'));
-
-      const setActive = (idx) => {
-        current = Math.max(0, Math.min(slides.length - 1, idx));
-        counter.textContent = `${current + 1} / ${slides.length}`;
-        dots.forEach((d, i) => d.classList.toggle('active', i === current));
-      };
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = slides.indexOf(entry.target);
-            if (idx >= 0) setActive(idx);
-          }
-        });
-      }, { threshold: 0.55 });
-      slides.forEach((s) => observer.observe(s));
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
-          e.preventDefault();
-          if (current + 1 < slides.length) slides[current + 1].scrollIntoView({ behavior: 'smooth' });
-        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-          e.preventDefault();
-          if (current - 1 >= 0) slides[current - 1].scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    })();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js" integrity="sha384-R63zfMfSwJF4xCR11wXii+QUsbiBIdiDzDbtxia72oGWfkT7WHJfmD/I/eeHPJyT" crossorigin="anonymous"></script>
+  <script src="./assets/js/slides.js"></script>
 </body>
 </html>

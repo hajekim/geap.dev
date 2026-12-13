@@ -39,7 +39,7 @@ def load_workshop_config() -> dict:
 
 
 def check_js_syntax(errors: list):
-    for rel in ["workshop.config.js", "assets/js/portal.js"]:
+    for rel in ["workshop.config.js", "assets/js/portal.js", "assets/js/slides.js"]:
         p = os.path.join(ROOT, rel)
         res = subprocess.run(["node", "--check", p], capture_output=True, text=True)
         if res.returncode != 0:

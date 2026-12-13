@@ -531,10 +531,19 @@
           const routeId = getRouteTrackId(vm.route.path);
           const activeTrack = routeId ? enabledTrackMap.get(routeId) || null : null;
 
+          const slideLink = document.getElementById('topbar-slide-link');
           if (activeTrack) {
             document.title = `${activeTrack.label} · ${cfg.brand.orgName}`;
+            if (slideLink) {
+              slideLink.href = `./slide.html?track=${encodeURIComponent(activeTrack.id)}`;
+              slideLink.textContent = `${activeTrack.short} 슬라이드`;
+            }
           } else {
             document.title = `${cfg.brand.orgName} · ${cfg.brand.portalTitle}`;
+            if (slideLink) {
+              slideLink.href = './slide.html';
+              slideLink.textContent = '오프닝 슬라이드';
+            }
           }
 
           mountLandingDynamicBlocks();
