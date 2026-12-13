@@ -65,22 +65,6 @@ def check_links_and_anchors(cfg: dict, errors: list):
         p = os.path.join(ROOT, t["file"])
         if not os.path.exists(p):
             errors.append(f"Missing track markdown: {t['file']}")
-            continue
-        txt = open(p, encoding="utf-8").read()
-        level = 3 if t.get("checkpointSelector") == "h3" else 2
-        prefix = "#" * level + " "
-        in_fence = False
-        count = 0
-        for line in txt.splitlines():
-            if line.strip().startswith("```"):
-                in_fence = not in_fence
-                continue
-            if not in_fence and line.startswith(prefix) and not line.startswith(prefix + "#"):
-                count += 1
-        if count != t["checkpoints"]:
-            errors.append(
-                f"Checkpoint mismatch in {t['file']}: config={t['checkpoints']}, actual {t.get('checkpointSelector')}={count}"
-            )
 
     html_files = sorted(f for f in os.listdir(ROOT) if f.endswith(".html"))
     for rel in md_files + html_files:
@@ -233,7 +217,7 @@ def main() -> int:
         for e in errors:
             print(" -", e)
         return 1
-    print("OK: All structural, link, security, checkpoint, CSV, Office XML, ZIP, and JS syntax checks passed.")
+    print("OK: All structural, link, security, CSV, Office XML, ZIP, and JS syntax checks passed.")
     return 0
 
 

@@ -4,38 +4,59 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Opening Keynote · Gemini Enterprise Workshop</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-weight='700' fill='white' font-family='sans-serif'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234285F4'/%3E%3Cstop offset='45%25' stop-color='%237B61FF'/%3E%3Cstop offset='78%25' stop-color='%23EA4335'/%3E%3Cstop offset='100%25' stop-color='%23FBBC04'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23F0F4F9'/%3E%3Cpath d='M16 4.5C16.7 11.4 20.6 15.3 27.5 16C20.6 16.7 16.7 20.6 16 27.5C15.3 20.6 11.4 16.7 4.5 16C11.4 15.3 15.3 11.4 16 4.5Z' fill='url(%23g)'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
   <style>
     :root {
-      --accent: #0f766e;
-      --accent-dark: #115e59;
-      --accent-soft: var(--brand-accent-soft, #f0fdfa);
-      --accent-border: var(--brand-accent-border, #99f6e4);
+      --accent: var(--brand-accent, #1a73e8);
+      --accent-dark: var(--brand-accent-dark, #0b57d0);
+      --accent-soft: var(--brand-accent-soft, #e8f0fe);
+      --accent-border: var(--brand-accent-border, #a8c7fa);
+      --gemini-bar: linear-gradient(90deg, #4285f4 0%, #6b72ff 48%, #9b72cb 78%, #d96570 100%);
+      --aura-primary: rgba(168, 199, 250, 0.42);
+      --aura-secondary: rgba(211, 227, 253, 0.20);
       --bg: #ffffff;
-      --surface: #f8fafc;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --bg-bar: rgba(255, 255, 255, 0.86);
+      --surface: #f0f4f9;
+      --elevated: #ffffff;
+      --text: #1f1f1f;
+      --muted: #444746;
+      --border: #e0e6ee;
+      --btn-primary-bg: var(--accent);
+      --btn-primary-hover: var(--accent-dark);
+      --btn-primary-fg: #ffffff;
+      --shadow-card: 0 2px 12px rgba(66, 133, 244, 0.08);
     }
 
     [data-theme="dark"] {
-      --bg: #0b1220;
-      --surface: #131d31;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #25344d;
-      --accent-soft: rgba(20, 184, 166, 0.16);
-      --accent-border: rgba(45, 212, 191, 0.35);
+      --accent: #8ab4f8;
+      --accent-dark: #a8c7fa;
+      --accent-soft: rgba(138, 180, 248, 0.16);
+      --accent-border: rgba(168, 199, 250, 0.30);
+      --aura-primary: rgba(66, 133, 244, 0.20);
+      --aura-secondary: rgba(142, 99, 243, 0.10);
+      --bg: #131314;
+      --bg-bar: rgba(19, 19, 20, 0.86);
+      --surface: #1e1f20;
+      --elevated: #1e1f20;
+      --text: #e3e3e3;
+      --muted: #c4c7c5;
+      --border: #333537;
+      --btn-primary-bg: #8ab4f8;
+      --btn-primary-hover: #a8c7fa;
+      --btn-primary-fg: #062e6f;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 75% 520px at 50% 10%, var(--aura-primary) 0%, var(--aura-secondary) 45%, transparent 78%);
+      background-attachment: fixed;
       color: var(--text);
       font-family: "Plus Jakarta Sans", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
       word-break: keep-all;
@@ -46,10 +67,10 @@
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.9em;
-      padding: 1px 6px;
-      border-radius: 5px;
+      padding: 2px 7px;
+      border-radius: 6px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-dark);
       border: 1px solid var(--accent-border);
     }
 
@@ -58,9 +79,11 @@
       top: var(--am-host-pad, 0px);
       left: 0;
       right: 0;
-      height: 54px;
+      height: 58px;
       padding: 0 24px;
-      background: var(--bg);
+      background: var(--bg-bar);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -72,16 +95,16 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
     }
 
     .pill {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-dark);
       border: 1px solid var(--accent-border);
       font-size: 11px;
       font-weight: 700;
@@ -98,8 +121,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -107,19 +130,32 @@
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
     }
 
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+      background: var(--btn-primary-bg);
+      border-color: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      box-shadow: 0 2px 10px rgba(26, 115, 232, 0.24);
     }
 
-    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+      border-color: var(--btn-primary-hover);
+      color: var(--btn-primary-fg);
+      transform: translateY(-1px);
+    }
 
     .slide {
       min-height: 100vh;
-      padding: 90px 48px 56px;
+      padding: 96px 48px 56px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -131,24 +167,28 @@
     .slide-kicker {
       font-size: 12px;
       font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.06em;
+      background: var(--gemini-bar);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       margin-bottom: 10px;
+      width: fit-content;
     }
 
     .slide h1 {
       font-size: clamp(2rem, 4.4vw, 3.3rem);
       line-height: 1.2;
       margin: 0 0 18px;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
 
     .slide h2 {
       font-size: clamp(1.5rem, 3vw, 2.2rem);
       line-height: 1.3;
       margin: 0 0 14px;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
     }
 
     .lead {
@@ -166,10 +206,11 @@
     }
 
     .card {
-      padding: 20px;
+      padding: 22px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
+      border-radius: 18px;
+      background: var(--elevated);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -206,14 +247,15 @@
       margin: 0;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .checklist li {
-      padding: 14px 16px;
-      border-radius: 10px;
+      padding: 16px 18px;
+      border-radius: 16px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--elevated);
+      box-shadow: var(--shadow-card);
       font-size: 14.5px;
       line-height: 1.55;
     }
@@ -262,8 +304,19 @@
 <body>
   <header class="deck-bar">
     <div class="deck-brand">
-      <span id="deck-badge" class="pill">ENTERPRISE AI WORKSHOP</span>
+      <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="deck-spark-grad" x1="3" y1="3" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4285F4"/>
+            <stop offset="44%" stop-color="#5B7CFA"/>
+            <stop offset="76%" stop-color="#9B72CB"/>
+            <stop offset="100%" stop-color="#D96570"/>
+          </linearGradient>
+        </defs>
+        <path d="M14 1.5C14.7 8.4 19.6 13.3 26.5 14C19.6 14.7 14.7 19.6 14 26.5C13.3 19.6 8.4 14.7 1.5 14C8.4 13.3 13.3 8.4 14 1.5Z" fill="url(#deck-spark-grad)"/>
+      </svg>
       <span id="deck-title">Gemini Enterprise Workshop</span>
+      <span id="deck-badge" class="pill" hidden></span>
     </div>
     <div class="deck-controls">
       <span id="slide-counter" class="slide-counter">1 / 8</span>
@@ -356,8 +409,8 @@
           <p>단계마다 확인 포인트를 캡처와 함께 제시합니다. AI 응답 레이아웃이 예시와 약간 달라도 핵심 정보가 맞으면 정상입니다.</p>
         </div>
         <div class="card">
-          <h3>3. 섹션별 완료 체크</h3>
-          <p>각 단계 하단 체크박스를 누르면 현재 트랙 진도율이 자동 기록됩니다.</p>
+          <h3>3. 목차 탐색과 키워드 검색</h3>
+          <p>좌측 사이드바 목차와 실시간 키워드 검색으로 원하는 실습 단계와 프롬프트로 바로 이동할 수 있습니다.</p>
         </div>
       </div>
     </section>
@@ -392,12 +445,17 @@
       if (!cfg) return;
 
       const root = document.documentElement;
-      if (cfg.brand.accent) root.style.setProperty('--accent', cfg.brand.accent);
-      if (cfg.brand.accentDark) root.style.setProperty('--accent-dark', cfg.brand.accentDark);
+      if (cfg.brand.accent) root.style.setProperty('--brand-accent', cfg.brand.accent);
+      if (cfg.brand.accentDark) root.style.setProperty('--brand-accent-dark', cfg.brand.accentDark);
       if (cfg.brand.accentSoft) root.style.setProperty('--brand-accent-soft', cfg.brand.accentSoft);
       if (cfg.brand.accentBorder) root.style.setProperty('--brand-accent-border', cfg.brand.accentBorder);
 
-      document.getElementById('deck-badge').textContent = cfg.brand.badgeText || 'ENTERPRISE AI WORKSHOP';
+      const deckBadgeEl = document.getElementById('deck-badge');
+      if (deckBadgeEl) {
+        const badge = (cfg.brand.badgeText || '').trim();
+        deckBadgeEl.textContent = badge;
+        deckBadgeEl.hidden = !badge;
+      }
       document.getElementById('deck-title').textContent = `${cfg.brand.orgName} · ${cfg.brand.portalTitle}`;
       document.getElementById('hero-heading').textContent = `${cfg.brand.orgName} ${cfg.brand.portalTitle}`;
       document.title = `Opening Keynote · ${cfg.brand.orgName}`;

@@ -28,14 +28,18 @@
 
   function applyBrandTokens() {
     const root = document.documentElement;
-    if (cfg.brand.accent) root.style.setProperty('--accent', cfg.brand.accent);
-    if (cfg.brand.accentDark) root.style.setProperty('--accent-dark', cfg.brand.accentDark);
+    if (cfg.brand.accent) root.style.setProperty('--brand-accent', cfg.brand.accent);
+    if (cfg.brand.accentDark) root.style.setProperty('--brand-accent-dark', cfg.brand.accentDark);
     if (cfg.brand.accentSoft) root.style.setProperty('--brand-accent-soft', cfg.brand.accentSoft);
     if (cfg.brand.accentBorder) root.style.setProperty('--brand-accent-border', cfg.brand.accentBorder);
 
     const badgeEl = document.getElementById('brand-badge');
     const titleEl = document.getElementById('brand-title');
-    if (badgeEl) badgeEl.textContent = cfg.brand.badgeText || 'ENTERPRISE AI WORKSHOP';
+    if (badgeEl) {
+      const badge = (cfg.brand.badgeText || '').trim();
+      badgeEl.textContent = badge;
+      badgeEl.hidden = !badge;
+    }
     if (titleEl) titleEl.textContent = `${cfg.brand.orgName} · ${cfg.brand.portalTitle}`;
     document.title = `${cfg.brand.orgName} · ${cfg.brand.portalTitle}`;
   }
@@ -103,7 +107,7 @@
     return [
       '<div class="prompt-card">',
       '<div class="prompt-card-header">',
-      '<span class="prompt-card-label">실습 프롬프트</span>',
+      '<span class="prompt-card-label"><span class="prompt-spark-dot" aria-hidden="true">✦</span>실습 프롬프트</span>',
       `<button type="button" class="prompt-copy-btn" data-copy-text="${escapeHtml(body)}">${btnLabel}</button>`,
       '</div>',
       chipsHtml,
@@ -155,88 +159,6 @@
     return fallbackExecCopy(text);
   }
 
-  function getProgressState() {
-    try {
-      return JSON.parse(localStorage.getItem(`${storagePrefix}:progress`) || '{}');
-    } catch (err) {
-      console.debug('Progress storage read failed:', err);
-      return {};
-    }
-  }
-
-  function saveProgressState(state) {
-    try {
-      localStorage.setItem(`${storagePrefix}:progress`, JSON.stringify(state));
-    } catch (err) {
-      console.debug('Progress storage unavailable:', err);
-    }
-  }
-
-  function updateProgressUI(activeTrack) {
-    const state = getProgressState();
-    const totalEnabled = enabledTracks.reduce((acc, t) => acc + (t.checkpoints || 0), 0);
-    let totalDone = 0;
-    for (const t of enabledTracks) {
-      const doneForTrack = Object.keys(state).filter(
-        (k) => k.startsWith(`${t.id}::`) && state[k] === true
-      ).length;
-      totalDone += Math.min(doneForTrack, t.checkpoints || doneForTrack);
-    }
-
-    let box = document.getElementById('sidebar-progress-card');
-    const sidebarNav = document.querySelector('.sidebar-nav');
-    if (sidebarNav && !box) {
-      box = document.createElement('div');
-      box.id = 'sidebar-progress-card';
-      box.className = 'sidebar-progress-card';
-      sidebarNav.parentNode.insertBefore(box, sidebarNav);
-    }
-
-    const topPill = document.getElementById('topbar-progress-pill');
-    const topText = document.getElementById('topbar-progress-text');
-
-    if (activeTrack) {
-      const trackTotal = activeTrack.checkpoints || 0;
-      const trackDone = Object.keys(state).filter(
-        (k) => k.startsWith(`${activeTrack.id}::`) && state[k] === true
-      ).length;
-      const trackPct = trackTotal > 0 ? Math.min(100, Math.round((trackDone / trackTotal) * 100)) : 0;
-      const totalPct = totalEnabled > 0 ? Math.min(100, Math.round((totalDone / totalEnabled) * 100)) : 0;
-
-      if (box) {
-        box.innerHTML = [
-          `<div class="sidebar-progress-row"><span>${escapeHtml(activeTrack.short)} 진도</span><strong>${trackDone} / ${trackTotal} (${trackPct}%)</strong></div>`,
-          `<div class="sidebar-progress-bar"><div class="sidebar-progress-fill" style="width:${trackPct}%"></div></div>`,
-          `<div class="sidebar-progress-sub"><span>전체 활성 트랙</span><span>${totalDone} / ${totalEnabled} (${totalPct}%)</span></div>`,
-        ].join('');
-      }
-      if (topPill && topText) {
-        topPill.hidden = false;
-        topText.textContent = `${activeTrack.short} ${trackDone}/${trackTotal} (${trackPct}%)`;
-      }
-    } else {
-      const totalPct = totalEnabled > 0 ? Math.min(100, Math.round((totalDone / totalEnabled) * 100)) : 0;
-      if (box) {
-        box.innerHTML = [
-          `<div class="sidebar-progress-row"><span>전체 워크샵 진도</span><strong>${totalDone} / ${totalEnabled} (${totalPct}%)</strong></div>`,
-          `<div class="sidebar-progress-bar"><div class="sidebar-progress-fill" style="width:${totalPct}%"></div></div>`,
-          `<div class="sidebar-progress-sub"><span>활성 트랙 ${enabledTracks.length}개</span><span>체크박스로 기록</span></div>`,
-        ].join('');
-      }
-      if (topPill) topPill.hidden = true;
-    }
-
-    if (activeTrack) {
-      document.querySelectorAll('.app-sub-sidebar a').forEach((a) => {
-        const href = a.getAttribute('href') || '';
-        const idMatch = href.match(/id=([^&]+)/);
-        if (!idMatch) return;
-        const key = `${activeTrack.id}::${decodeURIComponent(idMatch[1])}`;
-        a.classList.toggle('cp-done', Boolean(state[key]));
-      });
-    }
-  }
-
   function mountLandingDynamicBlocks() {
     document.querySelectorAll('[data-requires-track]').forEach((el) => {
       const requiredId = el.getAttribute('data-requires-track');
@@ -262,7 +184,7 @@
               .map((id) => enabledTrackMap.get(id).short)
               .join(' + ');
             return [
-              '<div class="workshop-card">',
+              `<div class="workshop-card agenda-card" data-agenda-id="${escapeHtml(ag.id)}">`,
               `<div class="workshop-card-head"><span class="track-pill">${escapeHtml(pills)}</span><span class="track-meta">${escapeHtml(ag.duration)}</span></div>`,
               `<div class="workshop-card-title">${escapeHtml(ag.name)}</div>`,
               `<div class="workshop-card-desc">${escapeHtml(ag.description)}</div>`,
@@ -282,7 +204,7 @@
         tracksMount.innerHTML = `<div class="workshop-grid">${enabledTracks
           .map(
             (t) => [
-              `<a class="workshop-card" href="#/${escapeHtml(t.id)}">`,
+              `<a class="workshop-card" data-track-id="${escapeHtml(t.id)}" href="#/${escapeHtml(t.id)}">`,
               `<div class="workshop-card-head"><span class="track-pill">${escapeHtml(t.short)} · ${escapeHtml(t.duration)}</span><span class="track-meta">${escapeHtml(t.audience)}</span></div>`,
               `<div class="workshop-card-title">${escapeHtml(t.label)}</div>`,
               `<div class="workshop-card-desc">${escapeHtml(t.summary)}</div>`,
@@ -393,57 +315,6 @@
       }
       zoomInstance.attach('.screenshot-frame img');
     }
-  }
-
-  function injectCheckpoints(activeTrack) {
-    if (!activeTrack) return;
-    const selector = activeTrack.checkpointSelector || 'h2';
-    const headings = Array.from(document.querySelectorAll(`.markdown-section ${selector}`));
-    const state = getProgressState();
-
-    headings.forEach((heading, idx) => {
-      const slug = heading.id || `step-${idx + 1}`;
-      const key = `${activeTrack.id}::${slug}`;
-
-      let cursor = heading.nextElementSibling;
-      let insertBefore = null;
-      while (cursor) {
-        const tag = cursor.tagName.toLowerCase();
-        if (tag === selector || (selector === 'h3' && tag === 'h2')) {
-          insertBefore = cursor;
-          break;
-        }
-        cursor = cursor.nextElementSibling;
-      }
-
-      const label = document.createElement('label');
-      label.className = 'verify-card' + (state[key] ? ' done' : '');
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.checked = Boolean(state[key]);
-      cb.setAttribute('data-checkpoint-key', key);
-
-      const span = document.createElement('span');
-      span.className = 'verify-card-text';
-      span.textContent = `${heading.textContent.trim()} 완료 체크`;
-
-      cb.addEventListener('change', () => {
-        const cur = getProgressState();
-        cur[key] = cb.checked;
-        saveProgressState(cur);
-        label.classList.toggle('done', cb.checked);
-        updateProgressUI(activeTrack);
-      });
-
-      label.appendChild(cb);
-      label.appendChild(span);
-
-      if (insertBefore) {
-        heading.parentNode.insertBefore(label, insertBefore);
-      } else {
-        heading.parentNode.appendChild(label);
-      }
-    });
   }
 
   async function renderMermaidDiagrams() {
@@ -669,8 +540,6 @@
           mountLandingDynamicBlocks();
           enhanceCodeAndPromptBlocks();
           enhanceScreenshots();
-          injectCheckpoints(activeTrack);
-          updateProgressUI(activeTrack);
           renderMermaidDiagrams();
         });
       },

@@ -1,13 +1,13 @@
 # 워크샵 운영자 가이드 (Instructor Guide)
 
-강사와 세일즈 엔지니어(CE)가 새 고객사 워크샵을 5분 안에 세팅할 때 참고하는 운영 안내서입니다. 기본 설정(`showInstructorGuide: false`)에서는 참가자 사이드바, 검색 결과, 이전/다음 페이지네이션, 진도율 계산, 직접 URL 접근(`#/INSTRUCTOR_GUIDE`) 모두 차단됩니다.
+강사와 세일즈 엔지니어(CE)가 새 고객사 워크샵을 5분 안에 세팅할 때 참고하는 운영 안내서입니다. 기본 설정(`showInstructorGuide: false`)에서는 참가자 사이드바, 검색 결과, 이전/다음 페이지네이션, 직접 URL 접근(`#/INSTRUCTOR_GUIDE`) 모두 차단됩니다.
 
 ## 1. 신규 고객사 5분 커스터마이징
 
 고객사마다 레포를 새로 만들지 않고 루트의 `workshop.config.js` 파일 한 곳만 수정하면 포털 헤더·홈·트랙 카드·오프닝 키노트(`slide.html`)의 브랜딩과 활성 트랙이 함께 바뀝니다. (각 트랙 본문의 실습 시나리오 프롬프트는 공용 가상 기업 `넥스트 테크놀로지스` 기준으로 유지됩니다.)
 
-1. `workshopId`: 고객사별 고유 식별자로 변경합니다. 예: `'ge-workshop-acme-2027'`. 같은 GitHub Pages 도메인 아래 여러 워크샵을 운영할 때 브라우저 `localStorage` 진도율과 테마, 검색 캐시가 섞이지 않도록 격리합니다.
-2. `brand`: `orgName`, `orgNameEn`, `portalTitle`, `accent`, `accentDark`, `accentSoft`, `accentBorder`를 고객사 브랜드 컬러로 교체합니다. (기본값은 Next Signature Teal `#0f766e`입니다.)
+1. `workshopId`: 고객사별 고유 식별자로 변경합니다. 예: `'ge-workshop-acme-2027'`. 같은 GitHub Pages 도메인 아래 여러 워크샵을 운영할 때 브라우저 `localStorage` 테마와 검색 캐시가 섞이지 않도록 격리합니다.
+2. `brand`: `orgName`, `orgNameEn`, `portalTitle`, `accent`, `accentDark`, `accentSoft`, `accentBorder`를 고객사 브랜드 컬러로 교체합니다. (기본값은 Gemini Blue `#1a73e8`입니다.)
 3. `tracks`: 이번 워크샵에서 진행하지 않는 트랙의 `enabled`를 `false`로 바꿉니다. 사이드바, 홈 트랙 카드, 시간표 프리셋, 오프닝 슬라이드, 검색 인덱스, 페이지네이션, 정적 스테이징 결과(`_site/`)에서 일괄 제외됩니다.
 4. `showInstructorGuide`: 참가자에게 운영자 가이드를 보여줄 필요가 없다면 `false`를 유지합니다.
 5. `CNAME` 및 레거시 리다이렉트: 기본 저장소(`geap.dev`)에는 커스텀 도메인 `CNAME`과 기존 `track1~5.html`·`slide_*_v2.html` 리다이렉트 파일이 포함되어 있습니다. 별도 고객사 저장소로 복제해 배포할 때는 `CNAME`을 삭제하거나 해당 고객사 도메인으로 변경하세요.
@@ -20,8 +20,6 @@ GitHub Pages 워크플로우(`.github/workflows/pages.yml`)는 먼저 `scripts/c
 python3 scripts/check_links.py
 bash scripts/stage_site.sh _site
 ```
-
-`workshop.config.js`에서 트랙의 체크포인트 섹션(`h2` 또는 `h3`)을 추가하거나 삭제했다면, 같은 파일의 `checkpoints` 숫자를 실제 헤딩 수와 맞춰 준 뒤 `python3 scripts/check_links.py`로 일치 여부를 확인하세요.
 
 ## 3. 워크샵 시간표 운영 가이드
 
